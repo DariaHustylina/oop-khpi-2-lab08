@@ -1,0 +1,44 @@
+@startuml
+interface TravelItem {
+    + toTextLine(): String
+    + getPrice(): double
+}
+
+class HotelBooking implements TravelItem {
+    - hotelName: String
+    - checkInDate: String
+    - price: double
+}
+
+class TrainTicket implements TravelItem {
+    - destination: String
+    - departureDate: String
+    - price: double
+}
+
+class MuseumPass implements TravelItem {
+    - museumName: String
+    - visitDate: String
+    - price: double
+}
+
+class TravelPlan {
+    - items: List<TravelItem>
+    + addItem(item: TravelItem): void
+    + getItems(): List<TravelItem>
+    + size(): int
+}
+
+class TravelFileManager {
+    + saveAsText(plan: TravelPlan, path: Path): void
+    + loadFromText(path: Path): TravelPlan
+    + serialize(plan: TravelPlan, path: Path): void
+    + deserialize(path: Path): TravelPlan
+}
+
+class InvalidTravelDataException <<Exception>>
+
+TravelPlan o-- TravelItem
+TravelFileManager ..> TravelPlan : reads/writes
+TravelFileManager ..> InvalidTravelDataException : throws
+@enduml
